@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест на внимательность и реакцию</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Экран приманка */
+        .bait-container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1877f2;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #606770;
+            margin-bottom: 25px;
+        }
+
+        .illusion-box {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle, #ffffff 0%, #e4e6eb 100%);
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: #e41e3f;
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+
+        .btn {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #166fe5;
+        }
+
+        .status-text {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #1877f2;
+            min-height: 24px;
+        }
+
+        /* Экран скримера */
+        #screamer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            animation: strobe 0.08s infinite;
+        }
+
+        #screamer svg {
+            width: 100%;
+            height: 100%;
+            max-width: 900px;
+            max-height: 900px;
+            animation: shake 0.05s infinite, zoomIn 0.15s ease-out forwards;
+        }
+
+        /* Анимации тряски, вспышек и приближения */
+        @keyframes strobe {
+            0% { background-color: #000000; }
+            50% { background-color: #660000; }
+            100% { background-color: #ffffff; }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1.1); }
+            25% { transform: translate(-25px, 20px) rotate(-5deg) scale(1.15); }
+            50% { transform: translate(25px, -20px) rotate(5deg) scale(1.1); }
+            75% { transform: translate(-20px, -25px) rotate(-3deg) scale(1.18); }
+            100% { transform: translate(20px, 25px) rotate(3deg) scale(1.1); }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.2); }
+            to { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bait-container" id="bait">
+        <h1>Тест на концентрацию</h1>
+        <p>Смотрите ровно на красную точку в центре квадрата в течение 5 секунд, не моргая. Если она начнет исчезать — у вас отличное периферийное зрение.</p>
+
+        <div class="illusion-box">
+            <div class="dot" id="dot"></div>
+        </div>
+
+        <button class="btn" id="startBtn">Начать тест</button>
+        <div class="status-text" id="status"></div>
+    </div>
+
+    <!-- Скример -->
+    <div id="screamer">
+        <svg viewBox="0 0 500 500" xmlns="http://w3.org">
+            <!-- Череп / Лицо -->
+            <path d="M120,220 C110,90 390,90 380,220 C375,300 340,350 320,420 C300,470 200,470 180,420 C160,350 125,300 120,220 Z" fill="#dcdcdc" stroke="#111" stroke-width="8"/>
+            <!-- Тени на лице -->
+            <path d="M140,220 C140,130 360,130 360,220 C350,280 310,330 290,400 L210,400 C190,330 150,280 140,220 Z" fill="#b8b8b8"/>
+
+            <!-- Пустые глазницы -->
+            <ellipse cx="185" cy="215" rx="45" ry="55" fill="#050505" transform="rotate(-12 185 215)"/>
+            <ellipse cx="315" cy="215" rx="45" ry="55" fill="#050505" transform="rotate(12 315 215)"/>
+
+            <!-- Безумные зрачки -->
+            <circle cx="188" cy="215" r="9" fill="#ff0000"/>
+            <circle cx="188" cy="215" r="3" fill="#ffffff"/>
+            <circle cx="312" cy="215" r="9" fill="#ff0000"/>
+            <circle cx="312" cy="215" r="3" fill="#ffffff"/>
+
+            <!-- Провал носа -->
+            <path d="M250,255 L232,300 L248,295 L252,295 L268,300 Z" fill="#0a0a0a"/>
+
+            <!-- Огромный кричащий рот -->
+            <path d="M175,335 Q250,310 325,335 Q345,425 250,445 Q155,425 175,335 Z" fill="#1a0000" stroke="#000" stroke-width="6"/>
+
+            <!-- Зубы верхние -->
+            <polygon points="190,335 200,360 210,333" fill="#e6e6cc"/>
+            <polygon points="215,332 225,365 235,330" fill="#e6e6cc"/>
+            <polygon points="240,330 250,368 260,330" fill="#e6e6cc"/>
+            <polygon points="265,330 275,365 285,332" fill="#e6e6cc"/>
+            <polygon points="290,333 300,360 310,335" fill="#e6e6cc"/>
+
+            <!-- Зубы нижние -->
+            <polygon points="195,420 205,395 215,428" fill="#e6e6cc"/>
+            <polygon points="220,430 230,398 240,435" fill="#e6e6cc"/>
+            <polygon points="245,436 255,395 265,435" fill="#e6e6cc"/>
+            <polygon points="270,432 280,398 290,425" fill="#e6e6cc"/>
+
+            <!-- Трещины / Кровь из глаз -->
+            <path d="M170,265 Q165,300 175,330" stroke="#660000" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M330,265 Q335,305 320,340" stroke="#660000" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const statusText = document.getElementById('status');
+        const dot = document.getElementById('dot');
+        const screamer = document.getElementById('screamer');
+        let audioCtx;
+
+        // Генератор резкого крика через Web Audio API
+        function playScream() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            const duration = 2.5;
+
+            // Основной пронзительный визг
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc1.type = 'sawtooth';
+            osc2.type = 'square';
+
+            // Скачки частоты для имитации жуткого крика
+            osc1.frequency.setValueAtTime(750, now);
+            osc1.frequency.exponentialRampToValueAtTime(1400, now + 0.15);
+            osc1.frequency.linearRampToValueAtTime(950, now + 0.5);
+            osc1.frequency.exponentialRampToValueAtTime(1600, now + 1.0);
+            osc1.frequency.linearRampToValueAtTime(400, now + duration);
+
+            osc2.frequency.setValueAtTime(765, now);
+            osc2.frequency.exponentialRampToValueAtTime(1420, now + 0.15);
+            osc2.frequency.linearRampToValueAtTime(930, now + 0.5);
+            osc2.frequency.exponentialRampToValueAtTime(1580, now + 1.0);
+            osc2.frequency.linearRampToValueAtTime(380, now + duration);
+
+            // Максимальная громкость
+            gain.gain.setValueAtTime(1.0, now);
+            gain.gain.setValueAtTime(1.0, now + duration - 0.3);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration);
+            osc2.stop(now + duration);
+        }
+
+        function triggerScreamer() {
+            // Попытка развернуть на весь экран
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+
+            screamer.style.display = 'flex';
+            playScream();
+
+            // Вибрация на телефонах
+            if (navigator.vibrate) {
+                navigator.vibrate([500, 100, 500, 100, 800]);
+            }
+        }
+
+        startBtn.addEventListener('click', () => {
+            // Инициализируем аудио по клику пользователя
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+            startBtn.style.display = 'none';
+            let timeLeft = 4;
+            statusText.textContent = `Не отводите взгляд: ${timeLeft}...`;
+            dot.style.transform = 'scale(0.7)';
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    statusText.textContent = `Не отводите взгляд: ${timeLeft}...`;
+                    dot.style.opacity = timeLeft * 0.25;
+                } else {
+                    clearInterval(timer);
+                    triggerScreamer();
+                }
+            }, 1000);
+        });
+    </script>
